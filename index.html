@@ -2009,16 +2009,16 @@
                     empty.classList.add('hidden');
                     list.forEach(r => {
                         const div = document.createElement('div');
-                        div.className = 'flex items-start p-4 border rounded-xl';
+                        div.className = 'flex items-start p-4 border rounded-xl gap-3';
                         const stars = '★★★★★☆☆☆☆☆'.slice(5 - (r.rating||5), 10 - (r.rating||5));
                         div.innerHTML = `
-                            <div class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mr-4 text-white font-bold">${nameInitials(r.name)}</div>
-                            <div>
-                                <div class="font-bold">${r.name || 'Аноним'}</div>
-                                <div class="text-yellow-500 text-sm mb-1">
+                            <div class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">${nameInitials(r.name)}</div>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-bold truncate">${r.name || 'Аноним'}</div>
+                                <div class="text-yellow-500 text-sm mb-1 flex items-center gap-1 whitespace-nowrap">
                                     ${Array.from({length:5}).map((_,i)=>`<i data-feather="star" class="w-4 h-4 ${(i < (r.rating||5)) ? 'fill-current' : ''}"></i>`).join('')}
                                 </div>
-                                <div class="text-gray-700">${(r.text||'').replace(/</g,'&lt;')}</div>
+                                <div class="text-gray-700 break-words">${(r.text||'').replace(/</g,'&lt;')}</div>
                             </div>`;
                         container.appendChild(div);
                     });
