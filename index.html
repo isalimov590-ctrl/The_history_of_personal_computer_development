@@ -364,7 +364,18 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
-    </style>
+    /* Mobile tweaks */
+        @media (max-width: 640px) {
+            .standard-image { height: 160px; }
+            .timeline-image { height: 150px; }
+        }
+        /* Smooth mobile scrolling */
+        .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+            .floating, .pulse-glow, .particle, .result-badge { animation: none !important; }
+        }
+	</style>
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-purple-50 font-sans text-gray-800 overflow-x-hidden">
     <!-- Модальное окно для увеличения изображений -->
@@ -391,13 +402,14 @@
     
     <main class="container mx-auto px-4 relative z-10">
         <!-- Hero Section -->
-        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <section class="relative md:h-screen min-h-[70vh] flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-r from-purple-900/80 to-pink-700/80 z-10"></div>
-            <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover">
+            <video autoplay muted loop playsinline class="hidden md:block absolute inset-0 w-full h-full object-cover">
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-circuit-board-with-computer-code-850-large.mp4" type="video/mp4">
             </video>
+            <img src="https://avatars.mds.yandex.net/i?id=277d8815f0aecc8c347eb307f4d4b7c8_l-12422631-images-thumbs&n=13" alt="Фон схемы" class="absolute inset-0 w-full h-full object-cover block md:hidden">
             <div class="relative z-20 text-center px-4 max-w-6xl">
-                <h1 class="text-6xl md:text-8xl font-heading font-bold text-white mb-6 leading-tight floating">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-heading font-bold text-white mb-6 leading-tight floating">
                     <span class="text-gradient text-stroke">История</span> развития<br>персональных компьютеров
                 </h1>
                 <p class="text-xl md:text-2xl text-gray-200 mb-12 max-w-3xl mx-auto glass-effect p-6 rounded-2xl">
@@ -1371,7 +1383,7 @@
         // Создание частиц фона
         function createParticles() {
             const container = document.getElementById('particles-container');
-            const particleCount = 30;
+            const particleCount = (window.innerWidth < 640) ? 10 : 30;
             
             for (let i = 0; i < particleCount; i++) {
                 const particle = document.createElement('div');
@@ -1927,6 +1939,8 @@
             createParticles();
             feather.replace();
             
+            // Mobile perf tweaks
+            document.querySelectorAll('img').forEach(img => { try { img.loading = 'lazy'; img.decoding = 'async'; } catch(e){} });
             console.log('Website fully loaded! Image zoom functionality is ready.');
         });
     </script>
